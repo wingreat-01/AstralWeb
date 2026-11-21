@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astral Projection: Explore Beyond the Physical</title>
+<meta name="description" content="Learn astral projection through a guided book and app. Explore consciousness, expand awareness, and journey beyond the physical, safely and calmly.">
+<meta name="theme-color" content="#04040b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <nav class="nav-row">
+    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>Astral</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#book">The Book</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#app">The App</a></li>
+      <li><a href="#articles">Guides</a></li>
+      <li><a href="#author">Author</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#preorder" class="nav-cta">Pre-order the Book</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="sigil" aria-hidden="true">
+      <div class="sigil-core"></div>
+      <svg viewBox="0 0 600 600" fill="none">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ecd49b"/>
+            <stop offset=".5" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#7ee7e1"/>
+          </linearGradient>
+        </defs>
+        <g class="ring r4" stroke="rgba(255,255,255,0.06)">
+          <circle cx="300" cy="300" r="296"/>
+          <circle cx="300" cy="300" r="286" stroke-dasharray="1 9"/>
+        </g>
+        <g class="ring r1" stroke="url(#sg)" stroke-opacity=".32">
+          <circle cx="300" cy="300" r="240"/>
+          <circle cx="300" cy="60" r="4" fill="#ecd49b" stroke="none"/>
+          <circle cx="300" cy="540" r="2.5" fill="#a78bfa" stroke="none"/>
+          <path d="M300 60 L507.8 420 L92.2 420 Z" stroke-opacity=".5"/>
+          <path d="M300 540 L92.2 180 L507.8 180 Z" stroke-opacity=".5"/>
+        </g>
+        <g class="ring r2" stroke="rgba(167,139,250,0.28)">
+          <circle cx="300" cy="300" r="180" stroke-dasharray="2 6"/>
+          <circle cx="480" cy="300" r="3.5" fill="#7ee7e1" stroke="none"/>
+          <circle cx="120" cy="300" r="2" fill="#e08cf5" stroke="none"/>
+        </g>
+        <g class="ring r3" stroke="rgba(236,212,155,0.22)">
+          <circle cx="300" cy="300" r="120"/>
+          <circle cx="300" cy="180" r="2.5" fill="#ecd49b" stroke="none"/>
+          <ellipse cx="300" cy="300" rx="120" ry="44" stroke="rgba(126,231,225,0.2)"/>
+          <ellipse cx="300" cy="300" rx="44" ry="120" stroke="rgba(126,231,225,0.2)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow">A guided path into conscious travel</span>
+      <h1>Astral Projection<br><em class="aura-text">Explore Beyond the Physical</em></h1>
+      <p class="lede">A calm, structured way to understand and practice astral projection through a book, a companion app, and a community of fellow travelers.</p>
+      <div class="hero-actions">
+        <a href="#app" class="btn btn-primary">Get the App</a>
+        <a href="#preorder" class="btn btn-ghost">Pre-order the Book</a>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+  <!-- MANTRA BAND -->
+  <div class="mantra" aria-hidden="true">
+    <div class="mantra-track">
+      <span>Relax the body</span><span>Quiet the mind</span><span>Feel the vibration</span><span>Rise gently</span><span>Explore with curiosity</span><span>Return with intention</span>
+      <span>Relax the body</span><span>Quiet the mind</span><span>Feel the vibration</span><span>Rise gently</span><span>Explore with curiosity</span><span>Return with intention</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <span class="eyebrow">What it is</span>
+        <h2>A brief, <em class="aura-text">honest</em> introduction</h2>
+        <div class="hairline"></div>
+        <p>Astral projection is the practice of shifting awareness beyond the boundaries of the physical body, often described as a lucid, out-of-body state reached through deep relaxation and focused attention.</p>
+        <p>It isn't about escape or spectacle. Most people who practice it describe something quieter: a clearer sense of their own mind, steadier sleep, and a different relationship to fear and curiosity.</p>
+        <p>This site brings together everything we've built to make the practice approachable: a full-length book for the foundations, and an app for the nightly practice itself.</p>
+      </div>
+      <div class="placeholder-art tall">
+        <span>Placeholder: replace with an atmospheric photo or illustration<br>(suggested: 1000×1250px)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book" class="book">
+    <div class="wrap book-grid">
+      <div class="placeholder-art tall">
+        <span>Placeholder: book cover<br>(suggested: 800×1200px)</span>
+      </div>
+      <div class="book-copy">
+        <span class="eyebrow">Pre-orders open · Launching December 31, 2026</span>
+        <h2>The Astral Projection <em class="aura-text">Handbook</em></h2>
+        <div class="hairline"></div>
+        <p>A grounded, step-by-step guide to the practice, from preparing your body and mind to recognizing and moving through your first conscious exit. Written for skeptics and believers alike.</p>
+        <p>Three parts: the science and history of the practice, a nightly preparation method, and a field guide for what you might encounter once you're out.</p>
+        <div class="book-meta">
+          <div class="glass"><strong class="aura-text">350 pages</strong>Hardcover edition</div>
+          <div class="glass"><strong class="aura-text">Dec 31</strong>Launch date, 2026</div>
+          <div class="glass"><strong class="aura-text">12</strong>Guided chapters</div>
+        </div>
+        <div class="book-price">
+          <strong class="aura-text">₱699</strong>
+          <span>Pre-order price · No payment until launch</span>
+        </div>
+        <div class="book-actions">
+          <a href="#preorder" class="btn btn-primary">Pre-order Now · ₱699</a>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section id="merch" class="merch">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Official merch</span>
+        <h2>Wear the <em class="aura-text">journey</em></h2>
+      </div>
+      <div class="merch-grid">
+        <button type="button" class="merch-photo" id="merchPhoto" aria-label="View the T-shirt photo larger">
+          <img src="assets/images/astral-tshirt.jpg" width="1536" height="1024" loading="lazy"
+               alt="Black Astral Projection Philippines T-shirt. Front: small chest logo of a meditating figure inside a golden orbit. Back: large Astral Projection Philippines logo with a QR code labeled Visit Our Website.">
+          <span class="merch-zoom">⤢ Tap to enlarge</span>
+        </button>
+        <div class="merch-copy">
+          <h3 style="font-size:2rem;">Astral Projection Philippines Tee</h3>
+          <div class="merch-price">
+            <strong class="aura-text">₱349</strong>
+            <span>per shirt</span>
+          </div>
+          <p>A black tee with the Astral Projection Philippines emblem, made for fellow travelers. Order it together with the book, or on its own.</p>
+          <ul class="merch-specs">
+            <li>Front: chest logo, about 4 × 4 in</li>
+            <li>Back: full emblem, about 12 × 6 in</li>
+            <li>Back QR code that links to this website</li>
+            <li>DTF print on a black shirt</li>
+          </ul>
+          <div class="size-chips" aria-label="Available sizes">
+            <span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span>
+          </div>
+          <div class="merch-cta">
+            <a href="#preorder" class="btn btn-primary" id="addShirtBtn">Reserve a shirt · ₱349</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="merchLightbox" aria-label="T-shirt photo">
+    <img src="assets/images/astral-tshirt.jpg" alt="Astral Projection Philippines T-shirt, front and back with print details">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  </dialog>
+
+  <!-- PRE-ORDER -->
+  <section id="preorder">
+    <div class="wrap preorder-grid">
+      <div class="preorder-aside">
+        <span class="eyebrow">Pre-order registration</span>
+        <h2>Reserve your <em class="aura-text">first edition</em> copy</h2>
+        <div class="hairline"></div>
+        <p>The Astral Projection Handbook launches this December. Discover the knowledge, techniques, and experiences behind astral projection. The secrets to understanding and experiencing astral projection are revealed in this book.</p>
+        <p style="margin-top:16px;">Register below to reserve your copy. You don't pay anything today, and we'll contact you before launch to confirm your order.</p>
+        <div class="aside-price"><strong>₱699</strong> per copy</div>
+
+        <div class="countdown" id="countdown" aria-live="off">
+          <div class="glass"><strong class="aura-text" data-cd="d">--</strong>Days</div>
+          <div class="glass"><strong class="aura-text" data-cd="h">--</strong>Hours</div>
+          <div class="glass"><strong class="aura-text" data-cd="m">--</strong>Mins</div>
+          <div class="glass"><strong class="aura-text" data-cd="s">--</strong>Secs</div>
+        </div>
+        <p class="launch-note" id="launchNote">Until launch day</p>
+
+        <ul class="perk-list">
+          <li><span><strong>Reserve now, pay later.</strong> No payment is collected on this form.</span></li>
+          <li><span><strong>First in line.</strong> Pre-order registrants are confirmed before general sale opens.</span></li>
+          <li><span><strong>Launch-day updates.</strong> We'll email you shipping or download details as soon as the book is out.</span></li>
+        </ul>
+      </div>
+
+      <div class="preorder-card glass">
+        <div id="poFormWrap">
+          <h3>Pre-order form</h3>
+          <p>Fields marked with an asterisk (*) are required.</p>
+
+          <form class="po-form" id="preorderForm" novalidate>
+            <div class="po-field">
+              <label for="poName">Full name *</label>
+              <input id="poName" name="name" type="text" autocomplete="name" required maxlength="120">
+              <span class="po-error" id="poName-err"></span>
+            </div>
+            <div class="po-field">
+              <label for="poEmail">Email address *</label>
+              <input id="poEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+              <span class="po-error" id="poEmail-err"></span>
+            </div>
+            <div class="po-field">
+              <label for="poPhone">Mobile number <span class="opt">(optional)</span></label>
+              <input id="poPhone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+63 912 345 6789">
+              <span class="po-error" id="poPhone-err"></span>
+            </div>
+            <div class="po-field">
+              <label for="poCountry">Country *</label>
+              <input id="poCountry" name="country" type="text" autocomplete="country-name" required maxlength="80">
+              <span class="po-error" id="poCountry-err"></span>
+            </div>
+
+            <fieldset class="po-field full" style="border:0;margin:0;padding:0;">
+              <legend class="po-legend" style="margin-bottom:7px;">Book format *</legend>
+              <div class="format-options">
+                <label class="format-option"><input type="radio" name="format" value="Hardcover" required><span>Hardcover<small><b data-price-for="Hardcover">₱699</b> · Shipped to you</small></span></label>
+                <label class="format-option"><input type="radio" name="format" value="None"><span>No book<small>T-shirt only</small></span></label>
+              </div>
+              <span class="po-error" id="poFormat-err"></span>
+            </fieldset>
+
+            <div class="po-field" id="poQtyField">
+              <label for="poQty">Book quantity *</label>
+              <select id="poQty" name="quantity" required>
+                <option value="1">1 copy</option>
+                <option value="2">2 copies</option>
+                <option value="3">3 copies</option>
+                <option value="4">4 copies</option>
+                <option value="5">5 copies</option>
+                <option value="6">6 copies</option>
+                <option value="7">7 copies</option>
+                <option value="8">8 copies</option>
+                <option value="9">9 copies</option>
+                <option value="10">10 copies</option>
+              </select>
+            </div>
+            <div class="po-field">
+              <label for="poSource">How did you hear about us? <span class="opt">(optional)</span></label>
+              <select id="poSource" name="source">
+                <option value="">Select one</option>
+                <option>Facebook group</option>
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>The app</option>
+                <option>Friend or family</option>
+                <option>Search engine</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="po-addon">
+              <img src="assets/images/astral-tshirt.jpg" alt="" loading="lazy">
+              <div class="po-addon-title">Add the official T-shirt · <span data-shirt-price>₱349</span> each
+                <small>Need different sizes? List them in the Notes box.</small>
+              </div>
+              <div class="po-field">
+                <label for="poShirtQty">Shirts</label>
+                <select id="poShirtQty" name="shirtQty">
+                  <option value="0">None</option>
+                  <option value="1">1 shirt</option>
+                  <option value="2">2 shirts</option>
+                  <option value="3">3 shirts</option>
+                  <option value="4">4 shirts</option>
+                  <option value="5">5 shirts</option>
+                  <option value="6">6 shirts</option>
+                  <option value="7">7 shirts</option>
+                  <option value="8">8 shirts</option>
+                  <option value="9">9 shirts</option>
+                  <option value="10">10 shirts</option>
+                </select>
+                <span class="po-error" id="poShirtQty-err"></span>
+              </div>
+              <div class="po-field">
+                <label for="poShirtSize">Size</label>
+                <select id="poShirtSize" name="shirtSize" disabled>
+                  <option value="">Choose size</option>
+                  <option>S</option><option>M</option><option>L</option>
+                  <option>XL</option><option>2XL</option><option>3XL</option>
+                </select>
+                <span class="po-error" id="poShirtSize-err"></span>
+              </div>
+            </div>
+
+            <div class="shipping-fields" id="shippingFields" hidden>
+              <div class="po-field full">
+                <label for="poAddress">Shipping address *</label>
+                <input id="poAddress" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="House no., street, barangay / district">
+                <span class="po-error" id="poAddress-err"></span>
+              </div>
+              <div class="po-field">
+                <label for="poCity">City / Province *</label>
+                <input id="poCity" name="city" type="text" autocomplete="address-level2" maxlength="100">
+                <span class="po-error" id="poCity-err"></span>
+              </div>
+              <div class="po-field">
+                <label for="poZip">Postal code *</label>
+                <input id="poZip" name="zip" type="text" autocomplete="postal-code" maxlength="20">
+                <span class="po-error" id="poZip-err"></span>
+              </div>
+            </div>
+
+            <div class="po-field full">
+              <label for="poNotes">Notes or questions <span class="opt">(optional)</span></label>
+              <textarea id="poNotes" name="notes" maxlength="1000" placeholder="Anything we should know about your order?"></textarea>
+            </div>
+
+            <!-- Spam trap: real visitors never see or fill this -->
+            <div class="po-hp" aria-hidden="true">
+              <label for="poWebsite">Leave this empty</label>
+              <input id="poWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="po-check">
+              <input type="checkbox" name="updates" value="Yes" checked>
+              <span>Send me occasional updates about the book and app.</span>
+            </label>
+            <label class="po-check">
+              <input type="checkbox" id="poConsent" name="consent" value="Yes" required>
+              <span>I agree to be contacted about my pre-order and understand this registration reserves my order but is not a payment. *</span>
+            </label>
+            <span class="po-error" id="poConsent-err" style="grid-column:1/-1;margin-top:-10px;"></span>
+
+            <div class="po-total" aria-live="polite">
+              <span class="po-total-label">Estimated total
+                <small id="poTotalBreakdown">Pay later, nothing charged today</small>
+                <small id="poShipNote" hidden>Shipping fee, if any, will be confirmed before payment.</small>
+              </span>
+              <span class="po-total-amount" id="poTotal">₱0</span>
+            </div>
+
+            <div class="po-submit">
+              <button type="submit" class="btn btn-primary" id="poSubmit">Reserve my copy</button>
+            </div>
+            <p class="po-status" id="poStatus" role="alert"></p>
+            <p class="po-fineprint">Your details are used only to manage your pre-order and are never shared.</p>
+          </form>
+        </div>
+
+        <div class="po-success" id="poSuccess" hidden tabindex="-1">
+          <div class="seal" aria-hidden="true">✦</div>
+          <h3>Your order is reserved</h3>
+          <p>Thank you, <span id="poSuccessName">traveler</span>. A confirmation has been sent to <strong id="poSuccessEmail"></strong>. We'll be in touch before launch day.</p>
+          <p id="poSuccessTotal"></p>
+          <span class="po-ref" id="poRef"></span>
+          <p class="po-demo" id="poDemo" hidden>Demo mode: this registration was not saved. Add your Google Apps Script URL to PREORDER_ENDPOINT to start collecting entries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app">
+    <div class="wrap app-grid">
+      <div>
+        <span class="eyebrow">The companion app</span>
+        <h2>Practice, guided <em class="aura-text">every night</em></h2>
+        <div class="hairline"></div>
+        <p class="app-lede">The book teaches the method. The app walks you through it with timed relaxation sequences, binaural audio, and a private journal to track what you experience.</p>
+        <div class="feature-list">
+          <div class="feature-item glass">
+            <span class="feature-glyph" aria-hidden="true">☾</span>
+            <div><h4>Guided sessions</h4><p>Structured relaxation and focus sequences, from 10 to 45 minutes.</p></div>
+          </div>
+          <div class="feature-item glass">
+            <span class="feature-glyph" aria-hidden="true">∿</span>
+            <div><h4>Sleep &amp; sound</h4><p>Binaural tones and ambient layers designed for the hypnagogic state.</p></div>
+          </div>
+          <div class="feature-item glass">
+            <span class="feature-glyph" aria-hidden="true">✧</span>
+            <div><h4>Private journal</h4><p>Log sensations, timing, and outcomes to notice your own patterns.</p></div>
+          </div>
+        </div>
+        <div class="store-badges">
+          <a href="#" class="store-badge glass">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a href="#" class="store-badge glass">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.3-9.4L4 2.6zm10.4 8.3 2.6-2.6L6.2 2.2c-.3-.2-.6-.2-.9-.1l9.1 8.8zm0 2.2-9.1 8.8c.3.1.6.1.9-.1l10.8-6.1-2.6-2.6zm6.3-2.2-2.5-1.4-2.8 2.5 2.8 2.5 2.5-1.4c.8-.5.8-1.7 0-2.2z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+      <div class="placeholder-art square">
+        <span>Placeholder: app screen or phone mockup<br>(suggested: 900×900px)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles" class="book">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Guides</span>
+        <h2>Featured <em class="aura-text">articles</em></h2>
+      </div>
+      <div class="article-list">
+        <a href="#" class="article-row glass">
+          <span class="article-thumb" aria-hidden="true"></span>
+          <span>
+            <span class="article-tag">Foundations</span>
+            <h3>The hypnagogic state, explained</h3>
+            <p>Why the moment between waking and sleep is where most people find their first exit.</p>
+          </span>
+          <span class="article-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#" class="article-row glass">
+          <span class="article-thumb" aria-hidden="true"></span>
+          <span>
+            <span class="article-tag">Practice</span>
+            <h3>Vibrational stage: what it means, what to do</h3>
+            <p>A calm walkthrough of the sensation many practitioners meet right before separation.</p>
+          </span>
+          <span class="article-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#" class="article-row glass">
+          <span class="article-thumb" aria-hidden="true"></span>
+          <span>
+            <span class="article-tag">Safety</span>
+            <h3>Common fears, and why they rarely hold up</h3>
+            <p>A grounded look at the myths around astral projection, and what's actually true.</p>
+          </span>
+          <span class="article-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHOR -->
+  <section id="author">
+    <div class="wrap author-grid">
+      <div class="placeholder-art square">
+        <span>Placeholder: author portrait<br>(suggested: 700×700px)</span>
+      </div>
+      <div class="author-copy">
+        <span class="eyebrow">About the author</span>
+        <h2>Written from a <em class="aura-text">decade</em> of practice</h2>
+        <div class="hairline"></div>
+        <p>[Author Name] has studied and taught contemplative and altered-state practices for over ten years, working with meditation teachers, sleep researchers, and hundreds of practitioners along the way.</p>
+        <p>The Handbook and the app grew out of one consistent request: a version of this practice that's honest about what's known, what isn't, and how to begin without wading through decades of scattered forum advice.</p>
+        <p class="signature">[Author Name]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="community">
+    <svg class="constellation" id="constellation" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ecd49b"/>
+          <stop offset=".5" stop-color="#a78bfa"/>
+          <stop offset="1" stop-color="#7ee7e1"/>
+        </linearGradient>
+      </defs>
+      <g class="links">
+        <path id="cl-left" pathLength="1" d="M60 120 L170 80 L250 170 L140 240 L80 360 L200 330 L260 460 L120 520"/>
+        <path id="cl-right" pathLength="1" d="M1140 100 L1030 60 L950 160 L1060 230 L1150 340 L990 320 L940 450 L1080 520"/>
+        <path pathLength="1" d="M170 80 L420 50 L560 90 L700 40 L820 80 L1030 60"/>
+        <path pathLength="1" d="M260 460 L380 560 L520 520 L680 570 L820 530 L940 450 M140 240 L200 330 M1060 230 L990 320"/>
+      </g>
+      <g class="nodes">
+        <circle cx="60" cy="120" r="2"/><circle cx="170" cy="80" r="3"/><circle cx="250" cy="170" r="2.2"/><circle cx="140" cy="240" r="2.6"/>
+        <circle cx="80" cy="360" r="2"/><circle cx="200" cy="330" r="3.2"/><circle cx="260" cy="460" r="2.4"/><circle cx="120" cy="520" r="2"/>
+        <circle cx="1140" cy="100" r="2.2"/><circle cx="1030" cy="60" r="3"/><circle cx="950" cy="160" r="2.4"/><circle cx="1060" cy="230" r="3.2"/>
+        <circle cx="1150" cy="340" r="2"/><circle cx="990" cy="320" r="2.6"/><circle cx="940" cy="450" r="2.2"/><circle cx="1080" cy="520" r="2.8"/>
+        <circle cx="420" cy="50" r="2"/><circle cx="560" cy="90" r="2.6"/><circle cx="700" cy="40" r="2.2"/><circle cx="820" cy="80" r="2.4"/>
+        <circle cx="380" cy="560" r="2.2"/><circle cx="520" cy="520" r="2.6"/><circle cx="680" cy="570" r="2"/><circle cx="820" cy="530" r="2.4"/>
+      </g>
+      <circle class="pulse" r="2.4"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#cl-left"/></animateMotion></circle>
+      <circle class="pulse" r="2.4"><animateMotion dur="17s" repeatCount="indefinite" begin="-6s"><mpath href="#cl-right"/></animateMotion></circle>
+    </svg>
+    <div class="community-inner">
+      <span class="eyebrow">On Facebook</span>
+      <h2>Join a community of <em class="aura-text">fellow travelers</em></h2>
+      <p>Ask questions, share your own experiences, and follow along as the book and app come together, with thousands of others learning the same practice.</p>
+      <a href="#" class="btn btn-primary">Join the Facebook Group</a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="newsletter">
+    <div class="wrap newsletter-inner">
+      <div class="newsletter-card glass">
+        <span class="eyebrow">Stay in touch</span>
+        <h2>Get updates on the book and app</h2>
+        <p>One email, roughly once a month: release dates, new guides, and early access when it opens.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-response" id="formResponse" role="status" aria-live="polite"></p>
+        <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>Astral</a>
+        <p>A calm, structured guide to conscious out-of-body practice: book, app, and community.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#book">The Book</a></li>
+          <li><a href="#preorder">Pre-order</a></li>
+          <li><a href="#merch">Merch</a></li>
+          <li><a href="#app">The App</a></li>
+          <li><a href="#articles">Guides</a></li>
+          <li><a href="#author">Author</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Follow</h5>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Astral. All rights reserved.</span>
+      <span>Placeholder content. Replace before publishing.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/shop.js"></script>
+
+</body>
+</html>

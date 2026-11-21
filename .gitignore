@@ -1,0 +1,16 @@
+# OS / editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local notes, exports and backups you don't want public
+*.log
+*.bak
+*.tmp
+private/
+exports/
+*.csv
+*.xlsx
