@@ -1,4 +1,4 @@
-/* Pre-order: launch countdown, order form, merch lightbox */
+/* Pre-order: launch countdown, order form, merch design studio */
 (function(){
   "use strict";
 
@@ -37,13 +37,40 @@
   var shipping = document.getElementById('shippingFields');
   var shipInputs = ['poAddress', 'poCity', 'poZip'].map(function(id){ return document.getElementById(id); });
 
-  var poShirtQty = document.getElementById('poShirtQty');
-  var poShirtSize = document.getElementById('poShirtSize');
+  // T-shirt designs. Keep keys in sync with SHIRT_DESIGNS in backend/preorder-backend.gs.
+  var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+  var DESIGNS = {
+    cosmic: {
+      name: 'AP Cosmic',
+      desc: 'A vivid, full-color take on the Astral Projection Philippines emblem: a glowing meditating figure wrapped in a golden orbit.',
+      specs: ['Front: small cosmic emblem on the left chest', 'Back: ASTRAL PROJECTION wordmark, large cosmic emblem, PHILIPPINES', 'Black crew-neck tee']
+    },
+    minimalist: {
+      name: 'AP Minimalist',
+      desc: 'Understated and clean: a white line-art meditating figure with spaced-out lettering, for an everyday look.',
+      specs: ['Front: small white line-art figure on the left chest', 'Back: ASTRAL PROJECTION wordmark, line-art figure between two rules, PHILIPPINES', 'Black crew-neck tee']
+    }
+  };
+
+  // Build the quantity and size dropdowns for each design row
+  var shirtRows = {};
+  Object.keys(DESIGNS).forEach(function(key){
+    var qty = poForm.querySelector('[data-shirt-qty="' + key + '"]');
+    var size = poForm.querySelector('[data-shirt-size="' + key + '"]');
+    for(var n = 0; n <= 10; n++){ qty.add(new Option(n === 0 ? 'None' : String(n), String(n))); }
+    size.add(new Option('Size', ''));
+    SHIRT_SIZES.forEach(function(s){ size.add(new Option(s, s)); });
+    shirtRows[key] = { qty: qty, size: size };
+  });
+
   function selectedFormat(){
     var f = poForm.querySelector('input[name="format"]:checked');
     return f ? f.value : '';
   }
-  function shirtCount(){ return parseInt(poShirtQty.value, 10) || 0; }
+  function designCount(key){ return parseInt(shirtRows[key].qty.value, 10) || 0; }
+  function shirtCount(){
+    return Object.keys(shirtRows).reduce(function(sum, k){ return sum + designCount(k); }, 0);
+  }
   function needsShipping(){
     return selectedFormat().indexOf('Hardcover') !== -1 || shirtCount() > 0;
   }
@@ -64,11 +91,13 @@
     var fmt = selectedFormat();
     var bookUnit = fmt ? PRICES[fmt] : 0;
     var bookQty = fmt && fmt !== 'None' ? (parseInt(poQty.value, 10) || 1) : 0;
-    var shirts = shirtCount();
     var parts = [];
     if(bookQty) parts.push(bookQty + ' book' + (bookQty > 1 ? 's' : '') + ' × ' + peso(bookUnit));
-    if(shirts) parts.push(shirts + ' shirt' + (shirts > 1 ? 's' : '') + ' × ' + peso(SHIRT_PRICE));
-    return { total: bookUnit * bookQty + SHIRT_PRICE * shirts, summary: parts.join(' + ') };
+    Object.keys(shirtRows).forEach(function(k){
+      var n = designCount(k);
+      if(n) parts.push(n + ' ' + DESIGNS[k].name + ' × ' + peso(SHIRT_PRICE));
+    });
+    return { total: bookUnit * bookQty + SHIRT_PRICE * shirtCount(), summary: parts.join(' + ') };
   }
   function updateTotal(){
     var t = orderTotal();
@@ -77,14 +106,17 @@
     document.getElementById('poShipNote').hidden = !needsShipping();
   }
   poQty.addEventListener('change', updateTotal);
-  poShirtQty.addEventListener('change', function(){
-    var on = shirtCount() > 0;
-    poShirtSize.disabled = !on;
-    poShirtSize.required = on;
-    if(!on){ poShirtSize.value = ''; setErr('poShirtSize', ''); }
-    setErr('poShirtQty', '');
-    refreshShipping();
-    updateTotal();
+  Object.keys(shirtRows).forEach(function(key){
+    var row = shirtRows[key];
+    row.qty.addEventListener('change', function(){
+      var on = designCount(key) > 0;
+      row.size.disabled = !on;
+      row.size.required = on;
+      if(!on){ row.size.value = ''; setErr(row.size.id, ''); }
+      Object.keys(shirtRows).forEach(function(k){ setErr(shirtRows[k].qty.id, ''); });
+      refreshShipping();
+      updateTotal();
+    });
   });
 
   poForm.querySelectorAll('input[name="format"]').forEach(function(r){
@@ -98,21 +130,83 @@
   });
   updateTotal();
 
-  // Merch: lightbox and "Reserve a shirt" shortcut
+  // Merch studio: pick a design, flip front / back, enlarge
+  var studio = document.getElementById('merchStudio');
+  var studioImgs = studio.querySelectorAll('.studio-img');
+  var studioState = { design: 'cosmic', view: 'back' };
+  var addShirtBtn = document.getElementById('addShirtBtn');
+
+  function renderStudio(){
+    var d = DESIGNS[studioState.design];
+    studioImgs.forEach(function(img){
+      var on = img.getAttribute('data-design') === studioState.design && img.getAttribute('data-view') === studioState.view;
+      img.classList.toggle('is-active', on);
+      if(on) img.removeAttribute('loading');
+    });
+    studio.querySelectorAll('[data-view-btn]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-view-btn') === studioState.view ? 'true' : 'false');
+    });
+    studio.querySelectorAll('[data-thumb]').forEach(function(t){
+      var cur = t.getAttribute('data-thumb') === studioState.design + ':' + studioState.view;
+      if(cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+    studio.querySelectorAll('[data-design-btn]').forEach(function(c){
+      c.setAttribute('aria-checked', c.getAttribute('data-design-btn') === studioState.design ? 'true' : 'false');
+    });
+    document.getElementById('studioTag').textContent = d.name + ' · ' + (studioState.view === 'front' ? 'Front' : 'Back');
+    document.getElementById('studioName').textContent = d.name;
+    document.getElementById('studioDesc').textContent = d.desc;
+    var specs = document.getElementById('studioSpecs');
+    specs.innerHTML = '';
+    d.specs.forEach(function(s){ var li = document.createElement('li'); li.textContent = s; specs.appendChild(li); });
+    addShirtBtn.textContent = 'Reserve ' + d.name + ' · ' + peso(SHIRT_PRICE);
+  }
+  studio.querySelectorAll('[data-view-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ studioState.view = b.getAttribute('data-view-btn'); renderStudio(); });
+  });
+  studio.querySelectorAll('[data-design-btn]').forEach(function(c){
+    c.addEventListener('click', function(){ studioState.design = c.getAttribute('data-design-btn'); renderStudio(); });
+    c.addEventListener('keydown', function(e){
+      // Arrow keys move between the two design options, like a radio group
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key) === -1) return;
+      e.preventDefault();
+      var keys = Object.keys(DESIGNS);
+      var next = keys[(keys.indexOf(studioState.design) + 1) % keys.length];
+      studioState.design = next;
+      renderStudio();
+      studio.querySelector('[data-design-btn="' + next + '"]').focus();
+    });
+  });
+  studio.querySelectorAll('[data-thumb]').forEach(function(t){
+    t.addEventListener('click', function(){
+      var parts = t.getAttribute('data-thumb').split(':');
+      studioState.design = parts[0]; studioState.view = parts[1];
+      renderStudio();
+    });
+  });
+
   var lightbox = document.getElementById('merchLightbox');
-  document.getElementById('merchPhoto').addEventListener('click', function(){
+  var lightboxImg = document.getElementById('lightboxImg');
+  document.getElementById('studioZoom').addEventListener('click', function(){
+    var active = studio.querySelector('.studio-img.is-active');
+    lightboxImg.src = active.src;
+    lightboxImg.alt = active.alt;
     if(typeof lightbox.showModal === 'function') lightbox.showModal();
-    else window.open('assets/images/astral-tshirt.jpg', '_blank');
+    else window.open(active.src, '_blank');
   });
   document.getElementById('lightboxClose').addEventListener('click', function(){ lightbox.close(); });
   lightbox.addEventListener('click', function(e){ if(e.target === lightbox) lightbox.close(); });
-  document.getElementById('addShirtBtn').addEventListener('click', function(){
-    if(shirtCount() === 0){
-      poShirtQty.value = '1';
-      poShirtQty.dispatchEvent(new Event('change'));
+
+  // "Reserve <design>" adds one of the selected design to the form
+  addShirtBtn.addEventListener('click', function(){
+    var row = shirtRows[studioState.design];
+    if(designCount(studioState.design) === 0){
+      row.qty.value = '1';
+      row.qty.dispatchEvent(new Event('change'));
     }
-    setTimeout(function(){ poShirtSize.focus({ preventScroll: true }); }, 700);
+    setTimeout(function(){ row.size.focus({ preventScroll: true }); }, 700);
   });
+  renderStudio();
 
   function setErr(id, msg){
     var errEl = document.getElementById(id + '-err');
@@ -137,11 +231,13 @@
     check('poCountry', v('poCountry').length >= 2, 'Please enter your country.');
     check('poFormat', !!selectedFormat(), 'Please choose a book format, or "No book" for a T-shirt only order.');
     if(selectedFormat() === 'None'){
-      check('poShirtQty', shirtCount() > 0, 'You chose "No book", so please add at least one shirt.');
+      check('poCosmicQty', shirtCount() > 0, 'You chose "No book", so please add at least one shirt.');
     }
-    if(shirtCount() > 0){
-      check('poShirtSize', !!poShirtSize.value, 'Please choose a shirt size.');
-    }
+    Object.keys(shirtRows).forEach(function(k){
+      if(designCount(k) > 0){
+        check(shirtRows[k].size.id, !!shirtRows[k].size.value, 'Please choose a size.');
+      }
+    });
     if(needsShipping()){
       check('poAddress', v('poAddress').length >= 5, 'Please enter your shipping address.');
       check('poCity', v('poCity').length >= 2, 'Please enter your city or province.');

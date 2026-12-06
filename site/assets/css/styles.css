@@ -1231,51 +1231,167 @@ footer::before{
 }
 
 /* ============================================================
-   MERCH
+   MERCH: design studio (choose design, flip front / back)
    ============================================================ */
 .merch{
   background: linear-gradient(180deg, transparent, rgba(8,8,22,0.65) 18%, rgba(8,8,22,0.65) 82%, transparent);
 }
-.merch-grid{
+.studio{
   display:grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 64px;
-  align-items:center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items:start;
 }
-.merch-photo{
+
+/* Stage: big photo + front/back switch + thumbnails */
+.studio-stage{ padding: 16px; }
+.studio-frame{
   position: relative;
-  display:block;
-  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #e9e9ee, #c9cad3 70%);
+  box-shadow: 0 30px 80px -30px rgba(124,108,240,0.5);
+}
+.studio-img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .55s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.studio-img.is-active{ opacity: 1; transform: scale(1); }
+.studio-tag{
+  position:absolute; top: 14px; left: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--star);
+  background: rgba(4,4,11,0.72);
+  border: 1px solid rgba(236,212,155,0.35);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.studio-zoom{
+  position:absolute; top: 12px; right: 12px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1rem;
+  color: var(--star);
+  background: rgba(4,4,11,0.72);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.studio-zoom:hover{ border-color: var(--gold-soft); box-shadow: 0 0 20px -4px rgba(236,212,155,0.6); }
+.view-switch{
+  position:absolute; left:50%; bottom: 16px;
+  transform: translateX(-50%);
+  display:flex; gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(4,4,11,0.75);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.view-switch button{
+  border: none;
+  background: transparent;
+  color: var(--ash);
+  font-size: 0.84rem; font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 999px;
+  transition: background .25s ease, color .25s ease;
+}
+.view-switch button[aria-pressed="true"]{
+  background: linear-gradient(135deg, #f6e3b4, var(--gold-soft) 40%, var(--gold));
+  color: #1d150a;
+}
+.studio-thumbs{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.studio-thumb{
   padding: 0;
   border: 1px solid var(--glass-line);
-  border-radius: var(--radius);
+  border-radius: 12px;
   overflow: hidden;
-  background: var(--panel);
-  cursor: zoom-in;
-  box-shadow: 0 30px 80px -30px rgba(124,108,240,0.45);
-  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+  background: #d6d7de;
+  aspect-ratio: 4 / 5;
+  opacity: .6;
+  transition: opacity .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.merch-photo:hover{ transform: translateY(-4px); box-shadow: 0 40px 90px -30px rgba(224,140,245,0.5); }
-.merch-photo img{ width:100%; height:auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.merch-zoom{
-  position:absolute; right: 14px; bottom: 14px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  color: var(--star);
-  background: rgba(4,4,11,0.7);
+.studio-thumb img{ width:100%; height:100%; object-fit: cover; }
+.studio-thumb:hover{ opacity: .9; }
+.studio-thumb[aria-current="true"]{
+  opacity: 1;
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 22px -6px rgba(236,212,155,0.7);
+}
+
+/* Panel: design picker + details */
+.studio-label{
+  display:block;
+  font-size: 0.72rem; font-weight: 500;
+  color: var(--ash-dim);
+  text-transform: uppercase; letter-spacing: 0.22em;
+  margin-bottom: 12px;
+}
+.design-options{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.design-card{
+  position: relative;
+  display:flex; flex-direction:column;
+  padding: 10px 10px 14px;
+  text-align:left;
+  border-radius: 16px;
   border: 1px solid var(--glass-line);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(4,4,11,0.45);
+  color: var(--star);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.merch-copy p{ color: var(--ash); font-size: 1.02rem; }
-.merch-price{ display:flex; align-items:baseline; gap: 12px; margin: 22px 0 6px; }
-.merch-price strong{ font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 500; line-height: 1; }
+.design-card:hover{ transform: translateY(-2px); }
+.design-card img{
+  width:100%; aspect-ratio: 1 / 1;
+  object-fit: cover; object-position: center 38%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #d6d7de;
+}
+.design-card strong{ font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.1; }
+.design-card small{ color: var(--ash-dim); font-size: 0.78rem; margin-top: 2px; }
+.design-card::after{
+  content:"✓";
+  position:absolute; top: 18px; right: 18px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 0.8rem; font-weight: 600;
+  color: #1d150a;
+  background: var(--gold-soft);
+  box-shadow: 0 0 14px rgba(236,212,155,0.7);
+  opacity: 0; transform: scale(.6);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.design-card[aria-checked="true"]{
+  border-color: var(--gold-soft);
+  background: rgba(201,163,92,0.08);
+  box-shadow: 0 0 34px -10px rgba(236,212,155,0.6);
+}
+.design-card[aria-checked="true"]::after{ opacity: 1; transform: scale(1); }
+
+.studio-details{ margin-top: 30px; }
+.studio-details h3{ font-size: 2rem; }
+.studio-details p{ color: var(--ash); font-size: 1rem; margin-top: 10px; }
+.merch-price{ display:flex; align-items:baseline; gap: 12px; margin: 14px 0 4px; }
+.merch-price strong{ font-family: var(--serif); font-size: clamp(2.2rem, 4.6vw, 2.8rem); font-weight: 500; line-height: 1; }
 .merch-price span{ color: var(--ash-dim); font-size: 0.85rem; }
-.merch-specs{ margin: 24px 0 26px; display:flex; flex-direction:column; gap: 10px; }
+.merch-specs{ margin: 20px 0 24px; display:flex; flex-direction:column; gap: 10px; }
 .merch-specs li{ display:flex; gap: 12px; color: var(--ash); font-size: 0.93rem; }
 .merch-specs li::before{ content:"✦"; color: var(--gold-soft); font-size: 0.75rem; margin-top: 3px; flex:none; }
-.size-chips{ display:flex; gap: 8px; flex-wrap:wrap; margin-bottom: 30px; }
+.size-chips{ display:flex; gap: 8px; flex-wrap:wrap; margin-bottom: 28px; }
 .size-chips span{
   min-width: 46px; text-align:center;
   padding: 8px 12px;
@@ -1284,7 +1400,11 @@ footer::before{
   font-size: 0.82rem; color: var(--ash);
 }
 .merch-cta .btn{ width: 100%; }
-@media (max-width: 900px){ .merch-grid{ grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 900px){ .studio{ grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 420px){
+  .view-switch button{ padding: 8px 16px; }
+  .studio-thumbs{ gap: 6px; }
+}
 
 .lightbox{
   border: none;
@@ -1305,27 +1425,39 @@ footer::before{
   font-size: 1.3rem; line-height: 1;
 }
 
-/* Shirt add-on inside the pre-order form */
+/* Shirt add-on inside the pre-order form: one row per design */
 .po-addon{
   grid-column: 1 / -1;
-  display:grid;
-  grid-template-columns: 76px 1fr 1fr;
-  gap: 14px 16px;
-  align-items:end;
+  display:flex; flex-direction:column; gap: 12px;
   padding: 16px;
   border-radius: 14px;
   border: 1px solid var(--glass-line);
   background: rgba(4,4,11,0.35);
 }
-.po-addon img{ width: 76px; height: 76px; object-fit: cover; object-position: 22% 30%; border-radius: 10px; border: 1px solid var(--glass-line); align-self: center; }
-.po-addon-title{ grid-column: 2 / -1; font-size: 0.9rem; color: var(--star); font-weight: 500; }
+.po-addon-title{ font-size: 0.9rem; color: var(--star); font-weight: 500; }
 .po-addon-title small{ display:block; color: var(--ash-dim); font-weight: 400; font-size: 0.76rem; }
-.po-addon .po-field{ grid-column: auto; }
+.po-shirt-row{
+  display:grid;
+  grid-template-columns: 60px minmax(0,1fr) 110px 120px;
+  gap: 12px;
+  align-items:end;
+  padding-top: 12px;
+  border-top: 1px solid var(--panel-line);
+}
+.po-shirt-row img{
+  width: 60px; height: 60px;
+  object-fit: cover; object-position: center 38%;
+  border-radius: 10px;
+  border: 1px solid var(--glass-line);
+  background: #d6d7de;
+  align-self: center;
+}
+.po-shirt-name{ align-self: center; font-size: 0.92rem; color: var(--star); font-weight: 500; }
+.po-shirt-name small{ display:block; color: var(--ash-dim); font-weight: 400; font-size: 0.74rem; }
 @media (max-width: 560px){
-  .po-addon{ grid-template-columns: 60px 1fr; }
-  .po-addon img{ width: 60px; height: 60px; grid-row: span 1; }
-  .po-addon-title{ grid-column: 2; }
-  .po-addon .po-field{ grid-column: 1 / -1; }
+  .po-shirt-row{ grid-template-columns: 52px minmax(0,1fr) minmax(0,1fr); }
+  .po-shirt-row img{ width: 52px; height: 52px; grid-row: span 2; }
+  .po-shirt-name{ grid-column: 2 / -1; }
 }
 
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }

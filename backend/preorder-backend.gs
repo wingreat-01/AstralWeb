@@ -21,15 +21,20 @@ var BLOCK_DUPLICATE_EMAILS = true; // One registration per email address
 // Prices in pesos. Keep in sync with prices / shirtPrice in site/assets/js/config.js.
 // Ebook ('Ebook') and bundle ('Hardcover + Ebook') are not offered yet; add them here when they launch.
 var PRICES = { 'Hardcover': 699, 'None': 0 };
-var SHIRT_PRICE = 349;
+var SHIRT_PRICE = 349;            // Same price for every design
 var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+// T-shirt designs: form field prefix -> name. Keep in sync with DESIGNS in site/assets/js/shop.js.
+var SHIRT_DESIGNS = { cosmic: 'AP Cosmic', minimalist: 'AP Minimalist' };
 // ================================
 
 var SHEET_NAME = 'Pre-orders';
+// Columns are matched by their heading, so new ones are added to the right of an
+// existing sheet and earlier rows are never moved or deleted.
 var HEADERS = [
   'Reference', 'Submitted At', 'Full Name', 'Email', 'Phone', 'Country',
-  'Book Format', 'Book Qty', 'Book Price (PHP)', 'Shirt Qty', 'Shirt Size', 'Shirt Price (PHP)', 'Total (PHP)',
-  'Shipping Address', 'City / Province', 'Postal Code',
+  'Book Format', 'Book Qty', 'Book Price (PHP)',
+  'AP Cosmic Qty', 'AP Cosmic Size', 'AP Minimalist Qty', 'AP Minimalist Size', 'Shirt Price (PHP)',
+  'Total (PHP)', 'Shipping Address', 'City / Province', 'Postal Code',
   'Heard About Us', 'Notes', 'Wants Updates', 'Status'
 ];
 
@@ -48,12 +53,20 @@ function doPost(e) {
 
     var hasBook   = PRICES.hasOwnProperty(format) && format !== 'None';
     var bookQty   = hasBook ? parseInt(p.quantity, 10) : 0;
-    var shirtQty  = parseInt(p.shirtQty, 10) || 0;
-    var shirtSize = shirtQty > 0 ? clean(p.shirtSize, 5) : '';
+    // One quantity + size per design, e.g. cosmicQty / cosmicSize
+    var shirts = [];
+    var shirtQty = 0;
+    var shirtsValid = true;
+    Object.keys(SHIRT_DESIGNS).forEach(function (key) {
+      var q = parseInt(p[key + 'Qty'], 10) || 0;
+      var s = q > 0 ? clean(p[key + 'Size'], 5) : '';
+      if (q < 0 || q > 10 || (q > 0 && SHIRT_SIZES.indexOf(s) === -1)) shirtsValid = false;
+      shirts.push({ key: key, name: SHIRT_DESIGNS[key], qty: q, size: s });
+      shirtQty += q;
+    });
 
     if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !PRICES.hasOwnProperty(format) || !country ||
-        (hasBook && !(bookQty >= 1 && bookQty <= 10)) || shirtQty < 0 || shirtQty > 10 ||
-        (shirtQty > 0 && SHIRT_SIZES.indexOf(shirtSize) === -1) || (!hasBook && shirtQty === 0)) {
+        (hasBook && !(bookQty >= 1 && bookQty <= 10)) || !shirtsValid || (!hasBook && shirtQty === 0)) {
       return json({ ok: false, error: 'Please fill in all required fields.' });
     }
     if (p.consent !== 'Yes') {
@@ -63,8 +76,10 @@ function doPost(e) {
     lock.waitLock(20000);
     var sheet = getSheet();
 
+    var cols = columnMap(sheet);
+
     if (BLOCK_DUPLICATE_EMAILS && sheet.getLastRow() > 1) {
-      var emails = sheet.getRange(2, 4, sheet.getLastRow() - 1, 1).getValues();
+      var emails = sheet.getRange(2, cols['Email'] + 1, sheet.getLastRow() - 1, 1).getValues();
       for (var i = 0; i < emails.length; i++) {
         if (String(emails[i][0]).toLowerCase() === email) {
           return json({ ok: false, error: 'This email has already pre-ordered. Check your inbox for your confirmation, or contact us to change your order.' });
@@ -85,8 +100,8 @@ function doPost(e) {
       format: hasBook ? format : 'No book',
       bookQty: bookQty,
       bookUnit: bookUnit,
+      shirts: shirts,
       shirtQty: shirtQty,
-      shirtSize: shirtSize,
       total: bookUnit * bookQty + SHIRT_PRICE * shirtQty,
       address: hasShipping ? clean(p.address, 200) : '',
       city: hasShipping ? clean(p.city, 100) : '',
@@ -96,12 +111,22 @@ function doPost(e) {
       updates: p.updates === 'Yes' ? 'Yes' : 'No'
     };
 
-    sheet.appendRow([
-      row.ref, new Date(), safe(row.name), safe(row.email), safe(row.phone), safe(row.country),
-      row.format, row.bookQty, hasBook ? bookUnit : '', row.shirtQty, row.shirtSize, shirtQty ? SHIRT_PRICE : '', row.total,
-      safe(row.address), safe(row.city), safe(row.zip),
-      safe(row.source), safe(row.notes), row.updates, 'Reserved'
-    ]);
+    var values = {
+      'Reference': row.ref, 'Submitted At': new Date(), 'Full Name': safe(row.name), 'Email': safe(row.email),
+      'Phone': safe(row.phone), 'Country': safe(row.country),
+      'Book Format': row.format, 'Book Qty': row.bookQty, 'Book Price (PHP)': hasBook ? bookUnit : '',
+      'Shirt Price (PHP)': shirtQty ? SHIRT_PRICE : '', 'Total (PHP)': row.total,
+      'Shipping Address': safe(row.address), 'City / Province': safe(row.city), 'Postal Code': safe(row.zip),
+      'Heard About Us': safe(row.source), 'Notes': safe(row.notes), 'Wants Updates': row.updates, 'Status': 'Reserved'
+    };
+    shirts.forEach(function (s) {
+      values[s.name + ' Qty'] = s.qty;
+      values[s.name + ' Size'] = s.size;
+    });
+    var out = [];
+    for (var h in cols) out[cols[h]] = values.hasOwnProperty(h) ? values[h] : '';
+    for (var c = 0; c < out.length; c++) if (out[c] === undefined) out[c] = '';
+    sheet.appendRow(out);
     lock.releaseLock();
 
     sendEmails(row);
@@ -126,14 +151,33 @@ function getSheet() {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#ecd49b');
     sheet.setFrozenRows(1);
+    return sheet;
   }
+  // Existing sheet: add any missing column headings to the right
+  var head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  HEADERS.forEach(function (h) {
+    if (head.indexOf(h) === -1) {
+      head.push(h);
+      sheet.getRange(1, head.length).setValue(h).setFontWeight('bold').setBackground('#ecd49b');
+    }
+  });
   return sheet;
+}
+
+// Heading text -> zero-based column index, for the sheet's current layout
+function columnMap(sheet) {
+  var head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var map = {};
+  head.forEach(function (h, i) { if (h !== '' && !map.hasOwnProperty(h)) map[h] = i; });
+  return map;
 }
 
 function itemLines(r) {
   var lines = [];
   if (r.bookQty) lines.push(esc(BOOK_TITLE) + ' (' + esc(r.format) + ') × ' + r.bookQty + ' @ ' + peso(r.bookUnit));
-  if (r.shirtQty) lines.push('Astral Projection Philippines T-shirt, size ' + esc(r.shirtSize) + ' × ' + r.shirtQty + ' @ ' + peso(SHIRT_PRICE));
+  r.shirts.forEach(function (s) {
+    if (s.qty) lines.push(esc(s.name) + ' T-shirt, size ' + esc(s.size) + ' × ' + s.qty + ' @ ' + peso(SHIRT_PRICE));
+  });
   return lines;
 }
 
@@ -169,7 +213,7 @@ function sendEmails(r) {
   try {
     var summary = [];
     if (r.bookQty) summary.push(r.format + ' x' + r.bookQty);
-    if (r.shirtQty) summary.push('Shirt ' + r.shirtSize + ' x' + r.shirtQty);
+    r.shirts.forEach(function (s) { if (s.qty) summary.push(s.name + ' ' + s.size + ' x' + s.qty); });
     MailApp.sendEmail({
       to: owner,
       subject: 'New pre-order ' + r.ref + ': ' + r.name + ' (' + summary.join(', ') + ', ' + peso(r.total) + ')',

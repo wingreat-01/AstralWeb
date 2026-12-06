@@ -149,30 +149,65 @@
         <span class="eyebrow">Official merch</span>
         <h2>Wear the <em class="aura-text">journey</em></h2>
       </div>
-      <div class="merch-grid">
-        <button type="button" class="merch-photo" id="merchPhoto" aria-label="View the T-shirt photo larger">
-          <img src="assets/images/astral-tshirt.jpg" width="1536" height="1024" loading="lazy"
-               alt="Black Astral Projection Philippines T-shirt. Front: small chest logo of a meditating figure inside a golden orbit. Back: large Astral Projection Philippines logo with a QR code labeled Visit Our Website.">
-          <span class="merch-zoom">⤢ Tap to enlarge</span>
-        </button>
-        <div class="merch-copy">
-          <h3 style="font-size:2rem;">Astral Projection Philippines Tee</h3>
-          <div class="merch-price">
-            <strong class="aura-text">₱349</strong>
-            <span>per shirt</span>
+      <div class="studio" id="merchStudio">
+        <div class="studio-stage glass">
+          <div class="studio-frame">
+            <img class="studio-img is-active" data-design="cosmic" data-view="back" src="assets/images/ap-cosmic-back.jpg" style="object-position: center 40%;"
+                 alt="Back of the AP Cosmic shirt: ASTRAL PROJECTION wordmark, a full-color cosmic meditating figure inside a golden orbit, and PHILIPPINES below.">
+            <img class="studio-img" data-design="cosmic" data-view="front" src="assets/images/ap-cosmic-front.jpg" style="object-position: center 38%;" loading="lazy"
+                 alt="Front of the AP Cosmic shirt: a small full-color cosmic emblem on the left chest.">
+            <img class="studio-img" data-design="minimalist" data-view="back" src="assets/images/ap-minimalist-back.jpg" style="object-position: center 40%;" loading="lazy"
+                 alt="Back of the AP Minimalist shirt: ASTRAL PROJECTION wordmark, a white line-art meditating figure between two lines, and PHILIPPINES below.">
+            <img class="studio-img" data-design="minimalist" data-view="front" src="assets/images/ap-minimalist-front.jpg" style="object-position: center 38%;" loading="lazy"
+                 alt="Front of the AP Minimalist shirt: a small white line-art meditating figure on the left chest.">
+            <span class="studio-tag" id="studioTag" aria-live="polite">AP Cosmic · Back</span>
+            <button type="button" class="studio-zoom" id="studioZoom" aria-label="View this photo larger">⤢</button>
+            <div class="view-switch" role="group" aria-label="Shirt side">
+              <button type="button" data-view-btn="front" aria-pressed="false">Front</button>
+              <button type="button" data-view-btn="back" aria-pressed="true">Back</button>
+            </div>
           </div>
-          <p>A black tee with the Astral Projection Philippines emblem, made for fellow travelers. Order it together with the book, or on its own.</p>
-          <ul class="merch-specs">
-            <li>Front: chest logo, about 4 × 4 in</li>
-            <li>Back: full emblem, about 12 × 6 in</li>
-            <li>Back QR code that links to this website</li>
-            <li>DTF print on a black shirt</li>
-          </ul>
-          <div class="size-chips" aria-label="Available sizes">
-            <span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span>
+          <div class="studio-thumbs" aria-label="All shirt photos">
+            <button type="button" class="studio-thumb" data-thumb="cosmic:front" aria-label="AP Cosmic, front"><img src="assets/images/ap-cosmic-front.jpg" alt="" loading="lazy" style="object-position: center 38%;"></button>
+            <button type="button" class="studio-thumb" data-thumb="cosmic:back" aria-label="AP Cosmic, back" aria-current="true"><img src="assets/images/ap-cosmic-back.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="studio-thumb" data-thumb="minimalist:front" aria-label="AP Minimalist, front"><img src="assets/images/ap-minimalist-front.jpg" alt="" loading="lazy" style="object-position: center 38%;"></button>
+            <button type="button" class="studio-thumb" data-thumb="minimalist:back" aria-label="AP Minimalist, back"><img src="assets/images/ap-minimalist-back.jpg" alt="" loading="lazy"></button>
           </div>
-          <div class="merch-cta">
-            <a href="#preorder" class="btn btn-primary" id="addShirtBtn">Reserve a shirt · ₱349</a>
+        </div>
+
+        <div class="studio-panel">
+          <span class="studio-label" id="designLabel">Choose your design</span>
+          <div class="design-options" role="radiogroup" aria-labelledby="designLabel">
+            <button type="button" class="design-card" role="radio" aria-checked="true" data-design-btn="cosmic">
+              <img src="assets/images/ap-cosmic-back.jpg" alt="" loading="lazy">
+              <strong>AP Cosmic</strong>
+              <small>Full-color cosmic emblem</small>
+            </button>
+            <button type="button" class="design-card" role="radio" aria-checked="false" data-design-btn="minimalist">
+              <img src="assets/images/ap-minimalist-back.jpg" alt="" loading="lazy">
+              <strong>AP Minimalist</strong>
+              <small>Clean white line art</small>
+            </button>
+          </div>
+
+          <div class="studio-details">
+            <h3 id="studioName">AP Cosmic</h3>
+            <div class="merch-price">
+              <strong class="aura-text" data-shirt-price>₱349</strong>
+              <span>per shirt · same price for both designs</span>
+            </div>
+            <p id="studioDesc">A vivid, full-color take on the Astral Projection Philippines emblem: a glowing meditating figure wrapped in a golden orbit.</p>
+            <ul class="merch-specs" id="studioSpecs">
+              <li>Front: small cosmic emblem on the left chest</li>
+              <li>Back: ASTRAL PROJECTION wordmark, large cosmic emblem, PHILIPPINES</li>
+              <li>Black crew-neck tee</li>
+            </ul>
+            <div class="size-chips" aria-label="Available sizes">
+              <span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span>
+            </div>
+            <div class="merch-cta">
+              <a href="#preorder" class="btn btn-primary" id="addShirtBtn">Reserve AP Cosmic · ₱349</a>
+            </div>
           </div>
         </div>
       </div>
@@ -180,7 +215,7 @@
   </section>
 
   <dialog class="lightbox" id="merchLightbox" aria-label="T-shirt photo">
-    <img src="assets/images/astral-tshirt.jpg" alt="Astral Projection Philippines T-shirt, front and back with print details">
+    <img id="lightboxImg" src="assets/images/ap-cosmic-back.jpg" alt="">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
   </dialog>
 
@@ -275,36 +310,37 @@
               </select>
             </div>
 
-            <div class="po-addon">
-              <img src="assets/images/astral-tshirt.jpg" alt="" loading="lazy">
-              <div class="po-addon-title">Add the official T-shirt · <span data-shirt-price>₱349</span> each
-                <small>Need different sizes? List them in the Notes box.</small>
+            <div class="po-addon" role="group" aria-labelledby="poAddonTitle">
+              <div class="po-addon-title" id="poAddonTitle">Add official T-shirts · <span data-shirt-price>₱349</span> each
+                <small>Order one design or both. Need different sizes of the same design? List them in the Notes box.</small>
               </div>
-              <div class="po-field">
-                <label for="poShirtQty">Shirts</label>
-                <select id="poShirtQty" name="shirtQty">
-                  <option value="0">None</option>
-                  <option value="1">1 shirt</option>
-                  <option value="2">2 shirts</option>
-                  <option value="3">3 shirts</option>
-                  <option value="4">4 shirts</option>
-                  <option value="5">5 shirts</option>
-                  <option value="6">6 shirts</option>
-                  <option value="7">7 shirts</option>
-                  <option value="8">8 shirts</option>
-                  <option value="9">9 shirts</option>
-                  <option value="10">10 shirts</option>
-                </select>
-                <span class="po-error" id="poShirtQty-err"></span>
+              <div class="po-shirt-row" data-shirt-row="cosmic">
+                <img src="assets/images/ap-cosmic-back.jpg" alt="" loading="lazy">
+                <span class="po-shirt-name">AP Cosmic<small>Full-color emblem</small></span>
+                <div class="po-field">
+                  <label for="poCosmicQty">Qty</label>
+                  <select id="poCosmicQty" name="cosmicQty" data-shirt-qty="cosmic"></select>
+                  <span class="po-error" id="poCosmicQty-err"></span>
+                </div>
+                <div class="po-field">
+                  <label for="poCosmicSize">Size</label>
+                  <select id="poCosmicSize" name="cosmicSize" data-shirt-size="cosmic" disabled></select>
+                  <span class="po-error" id="poCosmicSize-err"></span>
+                </div>
               </div>
-              <div class="po-field">
-                <label for="poShirtSize">Size</label>
-                <select id="poShirtSize" name="shirtSize" disabled>
-                  <option value="">Choose size</option>
-                  <option>S</option><option>M</option><option>L</option>
-                  <option>XL</option><option>2XL</option><option>3XL</option>
-                </select>
-                <span class="po-error" id="poShirtSize-err"></span>
+              <div class="po-shirt-row" data-shirt-row="minimalist">
+                <img src="assets/images/ap-minimalist-back.jpg" alt="" loading="lazy">
+                <span class="po-shirt-name">AP Minimalist<small>White line art</small></span>
+                <div class="po-field">
+                  <label for="poMinimalistQty">Qty</label>
+                  <select id="poMinimalistQty" name="minimalistQty" data-shirt-qty="minimalist"></select>
+                  <span class="po-error" id="poMinimalistQty-err"></span>
+                </div>
+                <div class="po-field">
+                  <label for="poMinimalistSize">Size</label>
+                  <select id="poMinimalistSize" name="minimalistSize" data-shirt-size="minimalist" disabled></select>
+                  <span class="po-error" id="poMinimalistSize-err"></span>
+                </div>
               </div>
             </div>
 

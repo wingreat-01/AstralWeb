@@ -44,7 +44,7 @@
   // Scroll reveal
   if('IntersectionObserver' in window && !reduceMotion){
     var targets = document.querySelectorAll(
-      '.section-head, .intro-copy, .placeholder-art, .book-copy, .app-grid > div:first-child > *, .article-row, .author-copy, .community-inner, .newsletter-card, .preorder-aside, .preorder-card, .merch-photo, .merch-copy'
+      '.section-head, .intro-copy, .placeholder-art, .book-copy, .app-grid > div:first-child > *, .article-row, .author-copy, .community-inner, .newsletter-card, .preorder-aside, .preorder-card, .studio-stage, .studio-panel'
     );
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
