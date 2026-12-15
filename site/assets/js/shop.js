@@ -49,6 +49,11 @@
       name: 'AP Minimalist',
       desc: 'Understated and clean: a white line-art meditating figure with spaced-out lettering, for an everyday look.',
       specs: ['Front: small white line-art figure on the left chest', 'Back: ASTRAL PROJECTION wordmark, line-art figure between two rules, PHILIPPINES', 'Black crew-neck tee']
+    },
+    lucid: {
+      name: 'Lucid Reality Check',
+      desc: 'Count the fingers. Looking at your hands is a classic lucid dreaming reality check, and a hand with six fingers is a sign you may be dreaming.',
+      specs: ['Front: small white six-fingered hand on the left chest', 'Back: LUCID DREAMING lettering, large six-fingered hand, PHILIPPINES', 'Black crew-neck tee']
     }
   };
 
@@ -167,11 +172,12 @@
   studio.querySelectorAll('[data-design-btn]').forEach(function(c){
     c.addEventListener('click', function(){ studioState.design = c.getAttribute('data-design-btn'); renderStudio(); });
     c.addEventListener('keydown', function(e){
-      // Arrow keys move between the two design options, like a radio group
+      // Arrow keys move between the design options, like a radio group
       if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key) === -1) return;
       e.preventDefault();
       var keys = Object.keys(DESIGNS);
-      var next = keys[(keys.indexOf(studioState.design) + 1) % keys.length];
+      var step = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? keys.length - 1 : 1;
+      var next = keys[(keys.indexOf(studioState.design) + step) % keys.length];
       studioState.design = next;
       renderStudio();
       studio.querySelector('[data-design-btn="' + next + '"]').focus();

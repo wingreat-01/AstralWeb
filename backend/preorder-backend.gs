@@ -24,7 +24,7 @@ var PRICES = { 'Hardcover': 699, 'None': 0 };
 var SHIRT_PRICE = 349;            // Same price for every design
 var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 // T-shirt designs: form field prefix -> name. Keep in sync with DESIGNS in site/assets/js/shop.js.
-var SHIRT_DESIGNS = { cosmic: 'AP Cosmic', minimalist: 'AP Minimalist' };
+var SHIRT_DESIGNS = { cosmic: 'AP Cosmic', minimalist: 'AP Minimalist', lucid: 'Lucid Reality Check' };
 // ================================
 
 var SHEET_NAME = 'Pre-orders';
@@ -33,7 +33,8 @@ var SHEET_NAME = 'Pre-orders';
 var HEADERS = [
   'Reference', 'Submitted At', 'Full Name', 'Email', 'Phone', 'Country',
   'Book Format', 'Book Qty', 'Book Price (PHP)',
-  'AP Cosmic Qty', 'AP Cosmic Size', 'AP Minimalist Qty', 'AP Minimalist Size', 'Shirt Price (PHP)',
+  'AP Cosmic Qty', 'AP Cosmic Size', 'AP Minimalist Qty', 'AP Minimalist Size',
+  'Lucid Reality Check Qty', 'Lucid Reality Check Size', 'Shirt Price (PHP)',
   'Total (PHP)', 'Shipping Address', 'City / Province', 'Postal Code',
   'Heard About Us', 'Notes', 'Wants Updates', 'Status'
 ];
