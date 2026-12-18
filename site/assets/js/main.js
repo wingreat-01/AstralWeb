@@ -1,4 +1,4 @@
-/* Site-wide behaviour: navigation, newsletter, scroll reveal, ambient effects */
+/* Site-wide behaviour: navigation, scroll reveal, ambient effects */
 (function(){
   "use strict";
 
@@ -29,22 +29,10 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Newsletter form (placeholder submit handler)
-  var form = document.getElementById('newsletterForm');
-  var response = document.getElementById('formResponse');
-  if(form) form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var email = document.getElementById('newsletterEmail').value.trim();
-    if(email){
-      response.textContent = "Thank you, you're on the list. ✦";
-      form.reset();
-    }
-  });
-
   // Scroll reveal
   if('IntersectionObserver' in window && !reduceMotion){
     var targets = document.querySelectorAll(
-      '.section-head, .intro-copy, .placeholder-art, .book-copy, .app-grid > div:first-child > *, .article-row, .author-copy, .community-inner, .newsletter-card, .preorder-aside, .preorder-card, .studio-stage, .studio-panel'
+      '.section-head, .intro-copy, .placeholder-art, .book-copy, .app-grid > div:first-child > *, .article-row, .author-copy, .community-inner, .preorder-aside, .preorder-card, .studio-stage, .studio-panel'
     );
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){

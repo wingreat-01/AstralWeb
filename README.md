@@ -7,7 +7,7 @@ Astral Projection web/
 │   └── assets/
 │       ├── css/styles.css    all styling
 │       ├── js/config.js      ★ settings: form URL, launch date, prices
-│       ├── js/main.js        navigation, newsletter, animations, star field
+│       ├── js/main.js        navigation, animations, star field
 │       ├── js/shop.js        pre-order form, merch
 │       └── images/           photos (T-shirt, later: book cover, author…)
 ├── backend/
