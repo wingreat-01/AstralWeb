@@ -14,7 +14,7 @@
 
 // ===== SETTINGS: edit these =====
 var OWNER_EMAIL = '';            // Where new pre-order alerts go. Leave '' to use the Sheet owner's address.
-var BOOK_TITLE  = 'The Astral Projection Handbook';
+var BOOK_TITLE  = 'Astral Projection: "Ang Aking Paglalakbay sa Astral"';
 var LAUNCH_TEXT = 'December 31, 2026';
 var SENDER_NAME = 'Astral Projection';
 var BLOCK_DUPLICATE_EMAILS = true; // One registration per email address
