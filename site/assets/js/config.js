@@ -12,5 +12,5 @@ window.ASTRAL_CONFIG = {
   // Prices in pesos. Keep in sync with PRICES / SHIRT_PRICE in backend/preorder-backend.gs.
   // Ebook and Hardcover + Ebook bundle are not offered yet. To add them back, see the README.
   prices: { 'Hardcover': 699, 'None': 0 },
-  shirtPrice: 349
+  shirtPrice: 399
 };

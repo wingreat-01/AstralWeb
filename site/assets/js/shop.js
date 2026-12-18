@@ -6,7 +6,7 @@
   var PREORDER_ENDPOINT = CFG.preorderEndpoint || '';
   var LAUNCH_DATE = new Date(CFG.launchDate || '2026-12-31T00:00:00');
   var PRICES = CFG.prices || { 'Hardcover': 699, 'None': 0 };
-  var SHIRT_PRICE = CFG.shirtPrice || 349;
+  var SHIRT_PRICE = CFG.shirtPrice || 399;
   function peso(n){ return '₱' + n.toLocaleString('en-PH'); }
 
   // Launch countdown
@@ -42,18 +42,18 @@
   var DESIGNS = {
     cosmic: {
       name: 'AP Cosmic',
-      desc: 'A vivid, full-color take on the Astral Projection Philippines emblem: a glowing meditating figure wrapped in a golden orbit.',
-      specs: ['Front: small cosmic emblem on the left chest', 'Back: ASTRAL PROJECTION wordmark, large cosmic emblem, PHILIPPINES', 'Black crew-neck tee']
+      desc: 'A vivid, full color take on the Astral Projection Philippines emblem: a glowing meditating figure wrapped in a golden orbit.',
+      specs: ['Front: small cosmic emblem on the left chest', 'Back: ASTRAL PROJECTION wordmark, large cosmic emblem, PHILIPPINES', 'Black crew neck tee · 230GSM | 100% pure cotton | 1.75" neck rib']
     },
     minimalist: {
       name: 'AP Minimalist',
-      desc: 'Understated and clean: a white line-art meditating figure with spaced-out lettering, for an everyday look.',
-      specs: ['Front: small white line-art figure on the left chest', 'Back: ASTRAL PROJECTION wordmark, line-art figure between two rules, PHILIPPINES', 'Black crew-neck tee']
+      desc: 'Understated and clean: a white line art meditating figure with spaced out lettering, for an everyday look.',
+      specs: ['Front: small white line art figure on the left chest', 'Back: ASTRAL PROJECTION wordmark, line art figure between two rules, PHILIPPINES', 'Black crew neck tee · 230GSM | 100% pure cotton | 1.75" neck rib']
     },
     lucid: {
       name: 'Lucid Reality Check',
       desc: 'Count the fingers. Looking at your hands is a classic lucid dreaming reality check, and a hand with six fingers is a sign you may be dreaming.',
-      specs: ['Front: small white six-fingered hand on the left chest', 'Back: LUCID DREAMING lettering, large six-fingered hand, PHILIPPINES', 'Black crew-neck tee']
+      specs: ['Front: small white six fingered hand on the left chest', 'Back: LUCID DREAMING lettering, large six fingered hand, PHILIPPINES', 'Black crew neck tee · 230GSM | 100% pure cotton | 1.75" neck rib']
     }
   };
 
