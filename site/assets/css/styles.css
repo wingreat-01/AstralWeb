@@ -1526,3 +1526,7 @@ footer::before{
 .legal a:not(.btn), .po-check a, .footer-bottom a{ color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
 .legal a:not(.btn):hover, .po-check a:hover, .footer-bottom a:hover{ color: var(--star); }
 .legal-back{ margin-top: 48px !important; }
+
+/* Locked country field (Philippines only) */
+.po-field input[readonly]{ opacity: 0.75; cursor: default; }
+.po-hint{ display:block; font-size: 0.76rem; color: var(--ash-dim); margin-top: 6px; }

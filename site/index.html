@@ -298,7 +298,8 @@
             </div>
             <div class="po-field">
               <label for="poCountry">Country *</label>
-              <input id="poCountry" name="country" type="text" autocomplete="country-name" required maxlength="80">
+              <input id="poCountry" name="country" type="text" value="Philippines" readonly aria-describedby="poCountryNote" maxlength="80">
+              <small class="po-hint" id="poCountryNote">We ship within the Philippines only.</small>
               <span class="po-error" id="poCountry-err"></span>
             </div>
 
@@ -423,7 +424,7 @@
             </label>
             <label class="po-check">
               <input type="checkbox" id="poConsent" name="consent" value="Yes" required>
-              <span>I agree to be contacted about my pre-order and understand this registration reserves my order but is not a payment. I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. *</span>
+              <span>I agree to be contacted about my pre-order and understand this registration reserves my order but is not a payment. I have read the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. *</span>
             </label>
             <span class="po-error" id="poConsent-err" style="grid-column:1/-1;margin-top:-10px;"></span>
 
@@ -627,7 +628,7 @@
         <h5>Company</h5>
         <ul>
           <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="#">Contact</a></li>
         </ul>
       </div>
@@ -642,7 +643,6 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Astral. All rights reserved.</span>
-      <span>Placeholder content. Replace before publishing.</span>
     </div>
   </div>
 </footer>
