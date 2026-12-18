@@ -22,7 +22,7 @@ var BLOCK_DUPLICATE_EMAILS = true; // One registration per email address
 // Ebook ('Ebook') and bundle ('Hardcover + Ebook') are not offered yet; add them here when they launch.
 var PRICES = { 'Hardcover': 699, 'None': 0 };
 var SHIRT_PRICE = 399;            // Same price for every design
-var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
 // T-shirt designs: form field prefix -> name. Keep in sync with DESIGNS in site/assets/js/shop.js.
 var SHIRT_DESIGNS = { cosmic: 'AP Cosmic', minimalist: 'AP Minimalist', lucid: 'Lucid Reality Check' };
 // ================================

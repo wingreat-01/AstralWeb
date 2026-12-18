@@ -18,7 +18,7 @@
   var shipInputs = ['poAddress', 'poCity', 'poZip'].map(function(id){ return document.getElementById(id); });
 
   // T-shirt designs. Keep keys in sync with SHIRT_DESIGNS in backend/preorder-backend.gs.
-  var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+  var SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
   var DESIGNS = {
     cosmic: {
       name: 'AP Cosmic',
