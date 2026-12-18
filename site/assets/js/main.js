@@ -32,7 +32,7 @@
   // Newsletter form (placeholder submit handler)
   var form = document.getElementById('newsletterForm');
   var response = document.getElementById('formResponse');
-  form.addEventListener('submit', function(e){
+  if(form) form.addEventListener('submit', function(e){
     e.preventDefault();
     var email = document.getElementById('newsletterEmail').value.trim();
     if(email){
@@ -66,7 +66,9 @@
 
   // Constellation draws itself in when the community section comes into view
   var constellation = document.getElementById('constellation');
-  if(reduceMotion){
+  if(!constellation){
+    // not on this page
+  } else if(reduceMotion){
     constellation.querySelectorAll('.pulse').forEach(function(p){ p.remove(); });
     constellation.classList.add('lit');
   } else if('IntersectionObserver' in window){
