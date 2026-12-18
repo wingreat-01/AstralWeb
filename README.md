@@ -8,7 +8,7 @@ Astral Projection web/
 │       ├── css/styles.css    all styling
 │       ├── js/config.js      ★ settings: form URL, launch date, prices
 │       ├── js/main.js        navigation, newsletter, animations, star field
-│       ├── js/shop.js        countdown, pre-order form, merch
+│       ├── js/shop.js        pre-order form, merch
 │       └── images/           photos (T-shirt, later: book cover, author…)
 ├── backend/
 │   └── preorder-backend.gs   Google Apps Script (runs on Google, never uploaded)
@@ -20,7 +20,6 @@ Astral Projection web/
 | To change…                          | Edit                                                  |
 |-------------------------------------|-------------------------------------------------------|
 | Book or shirt price                 | `site/assets/js/config.js` **and** `backend/preorder-backend.gs` (then redeploy the script) |
-| Launch date / countdown             | `site/assets/js/config.js`                            |
 | Text, sections, images on the page  | `site/index.html`                                     |
 | Colors, fonts, spacing              | `site/assets/css/styles.css`                          |
 | Emails sent to buyers, Sheet columns| `backend/preorder-backend.gs` (then redeploy)         |

@@ -26,11 +26,9 @@ Open `site/assets/js/config.js`:
 
 ```js
 preorderEndpoint: '',
-launchDate: '2026-12-31T00:00:00',
 ```
 
 - Paste your Web app URL between the quotes of `preorderEndpoint`.
-- Change `launchDate` to your exact launch day. It drives the countdown.
 
 Save the file and upload the contents of the `site` folder to your hosting.
 

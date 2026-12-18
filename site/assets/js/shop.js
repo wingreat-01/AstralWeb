@@ -1,32 +1,12 @@
-/* Pre-order: launch countdown, order form, merch design studio */
+/* Pre-order: order form, merch design studio */
 (function(){
   "use strict";
 
   var CFG = window.ASTRAL_CONFIG || {};
   var PREORDER_ENDPOINT = CFG.preorderEndpoint || '';
-  var LAUNCH_DATE = new Date(CFG.launchDate || '2026-12-31T00:00:00');
   var PRICES = CFG.prices || { 'Hardcover': 699, 'None': 0 };
   var SHIRT_PRICE = CFG.shirtPrice || 399;
   function peso(n){ return '₱' + n.toLocaleString('en-PH'); }
-
-  // Launch countdown
-  var cd = document.getElementById('countdown');
-  var cdParts = {};
-  cd.querySelectorAll('[data-cd]').forEach(function(el){ cdParts[el.getAttribute('data-cd')] = el; });
-  var launchNote = document.getElementById('launchNote');
-  launchNote.textContent = 'Until launch day: ' + LAUNCH_DATE.toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' });
-  function pad(n){ return n < 10 ? '0' + n : String(n); }
-  function tick(){
-    var diff = Math.max(0, LAUNCH_DATE - new Date());
-    var s = Math.floor(diff / 1000);
-    cdParts.d.textContent = Math.floor(s / 86400);
-    cdParts.h.textContent = pad(Math.floor(s % 86400 / 3600));
-    cdParts.m.textContent = pad(Math.floor(s % 3600 / 60));
-    cdParts.s.textContent = pad(s % 60);
-    if(diff === 0){ launchNote.textContent = 'The book is out now!'; return false; }
-    return true;
-  }
-  if(tick()){ var cdTimer = setInterval(function(){ if(!tick()) clearInterval(cdTimer); }, 1000); }
 
   // Pre-order form
   var poForm = document.getElementById('preorderForm');
