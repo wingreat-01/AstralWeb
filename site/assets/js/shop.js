@@ -214,6 +214,20 @@
   });
   renderStudio();
 
+  // Size guide: switch between inches and centimeters
+  var sizeCells = studio.querySelectorAll('.size-table td[data-in]');
+  studio.querySelectorAll('[data-unit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cm = btn.getAttribute('data-unit') === 'cm';
+      studio.querySelectorAll('[data-unit]').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      sizeCells.forEach(function(td){
+        var inches = parseFloat(td.getAttribute('data-in'));
+        td.textContent = cm ? (inches * 2.54).toFixed(1) : inches + '"';
+      });
+      document.getElementById('sizeUnitNote').textContent = 'Measurements in ' + (cm ? 'centimeters' : 'inches');
+    });
+  });
+
   function setErr(id, msg){
     var errEl = document.getElementById(id + '-err');
     if(errEl) errEl.textContent = msg;
